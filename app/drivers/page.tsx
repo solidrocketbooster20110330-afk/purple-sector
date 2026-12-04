@@ -19,6 +19,13 @@ const colors: Record<string, string> = {
   Haas: "#e6002b", "Haas F1 Team": "#e6002b", Audi: "#f50537", Cadillac: "#c9c9c9",
 };
 const flag: Record<string, string> = { Italian: "🇮🇹", British: "🇬🇧", Dutch: "🇳🇱", Monegasque: "🇲🇨", Spanish: "🇪🇸", Australian: "🇦🇺", French: "🇫🇷", Canadian: "🇨🇦", Japanese: "🇯🇵", Thai: "🇹🇭", German: "🇩🇪", Mexican: "🇲🇽", Brazilian: "🇧🇷", Chinese: "🇨🇳", Finnish: "🇫🇮", Danish: "🇩🇰", American: "🇺🇸" };
+const driverPortraits: Record<string, string> = {
+  camara: "/images/drivers/haas-01.webp",
+  hirakawa: "/images/drivers/haas-02.webp",
+  tsunoda: "/images/drivers/racing-bulls-01.webp",
+  lawson: "/images/drivers/racing-bulls-02.webp",
+  lindblad: "/images/drivers/racing-bulls-03.webp",
+};
 
 export default function DriversPage() {
   const [drivers, setDrivers] = useState<Driver[]>([]);
@@ -62,7 +69,8 @@ export default function DriversPage() {
             const portraitIndex = reversePortraitOrder && localPortraits.length === 2
               ? 1 - (teamDriversBefore % 2)
               : teamDriversBefore % Math.max(localPortraits.length, 1);
-            const portrait = localPortraits.length ? localPortraits[portraitIndex] : null;
+            const portrait = driverPortraits[driver.Driver.driverId.toLowerCase()]
+              ?? (localPortraits.length ? localPortraits[portraitIndex] : null);
             return <Link key={driver.Driver.driverId} href={`/championship/${driver.Driver.driverId}`} style={{ minWidth: 0, overflow: "hidden", background: "linear-gradient(160deg,#111 20%,#080808 65%,#101010)", border: "1px solid #25212b", borderBottom: `3px solid ${color}`, borderRadius: "12px", color: "white", textDecoration: "none" }}>
               <div style={{ position: "relative", height: "190px", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "8px", boxSizing: "border-box", background: `radial-gradient(ellipse at 50% 85%, ${color}35, transparent 65%)` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: "5px", alignItems: "start", zIndex: 1 }}><strong style={{ fontSize: "26px", lineHeight: 1 }}>{driver.position}</strong><span style={{ fontSize: "11px", fontWeight: 700, color: "#ded8e6", textAlign: "right" }}>{driver.points} pts</span></div>

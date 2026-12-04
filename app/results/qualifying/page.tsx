@@ -25,18 +25,21 @@ type QualifyingResult = {
 
 const pageStyle = {
   minHeight: "100vh",
-  background: "linear-gradient(180deg, #050505 0%, #08070d 28%, #120c1d 58%, #1b1230 100%)",
+  background: "linear-gradient(155deg,#090710 0%,#160d25 35%,#24143b 72%,#0a0810 100%)",
   color: "white",
   padding: "20px",
   paddingBottom: "90px",
   fontFamily: "Arial, sans-serif",
 };
 const cardStyle = {
-  background: "#101010",
-  border: "1px solid #3a1217",
+  background: "linear-gradient(135deg,rgba(104,72,160,0.24),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.16))",
+  border: "1px solid rgba(205,180,255,0.18)",
   borderRadius: "20px",
-  padding: "20px",
+  padding: "18px 16px",
   overflowX: "auto" as const,
+  backdropFilter: "blur(18px)",
+  WebkitBackdropFilter: "blur(18px)",
+  boxShadow: "0 14px 30px #0007",
 };
 const headers = ["POS","NO","DRIVER","TEAM","Q1","Q2","Q3"];
 
@@ -145,16 +148,16 @@ export default function QualifyingPage() {
               <tr key={d.position}>
                 <td style={{padding:"11px 7px",textAlign:"center",fontWeight:"bold",borderBottom:"1px solid #35191e"}}>{d.position==="1"?"🥇":d.position==="2"?"🥈":d.position==="3"?"🥉":`P${d.position}`}</td>
                 <td style={{padding:"11px 7px",textAlign:"center",fontWeight:"bold",borderBottom:"1px solid #35191e"}}>#{d.number}</td>
-                <td style={{ padding: "11px 7px", textAlign: "left", borderBottom: "1px solid #35191e", whiteSpace: "nowrap" }}>
+                <td style={{ padding: "11px 7px", textAlign: "left", borderBottom: "1px solid rgba(205,180,255,0.12)", whiteSpace: "nowrap" }}>
                   {d.Driver.driverId ? (
                     <Link href={`/championship/${d.Driver.driverId}`} style={{ color: "white", textDecoration: "none", fontWeight: 600 }}>{d.Driver.givenName} {d.Driver.familyName}</Link>
                   ) : (
                     <span style={{ fontWeight: 600 }}>{d.Driver.givenName} {d.Driver.familyName}</span>
                   )}
                 </td>
-                <td style={{ padding: "11px 7px", textAlign: "left", borderBottom: "1px solid #35191e", whiteSpace: "nowrap" }}>
+                <td style={{ padding: "11px 7px", textAlign: "left", borderBottom: "1px solid rgba(205,180,255,0.12)", whiteSpace: "nowrap" }}>
                   {d.Constructor.constructorId ? (
-                    <Link href={`/championship/constructors/${d.Constructor.constructorId}`} style={{ color: "#ef233c", textDecoration: "none" }}>{d.Constructor.name}</Link>
+                    <Link href={`/championship/constructors/${d.Constructor.constructorId}`} style={{ color: "#c4a7ff", textDecoration: "none" }}>{d.Constructor.name}</Link>
                   ) : (
                     <span>{d.Constructor.name}</span>
                   )}

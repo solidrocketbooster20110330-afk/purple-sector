@@ -74,7 +74,7 @@ export default function NewsPage() {
     <main
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(180deg, #050505 0%, #08070d 28%, #120c1d 58%, #1b1230 100%)",
+        background: "linear-gradient(155deg,#090710 0%,#160d25 35%,#24143b 72%,#0a0810 100%)",
         color: "white",
         padding: "20px 14px 90px",
         fontFamily: "Arial, sans-serif",
@@ -90,9 +90,9 @@ export default function NewsPage() {
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: "10px", marginBottom: "14px" }}>
-          <input aria-label="Search news" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search teams, drivers or headlines..." style={{ width: "100%", minHeight: "42px", boxSizing: "border-box", padding: "10px 13px", borderRadius: "12px", border: "1px solid #3a2b4d", background: "#101010", color: "white", outline: "none" }} />
+          <input aria-label="Search news" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search teams, drivers or headlines..." style={{ width: "100%", minHeight: "42px", boxSizing: "border-box", padding: "10px 13px", borderRadius: "12px", border: "1px solid #3a2b4d", background: "rgba(255,255,255,0.055)", color: "white", outline: "none", backdropFilter: "blur(12px)" }} />
           <div style={{ display: "flex", gap: "7px", overflowX: "auto", paddingBottom: "4px" }}>
-            {filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} style={{ flexShrink: 0, border: `1px solid ${filter === item ? "#a78bfa" : "#30283a"}`, background: filter === item ? "#30204b" : "#101010", color: filter === item ? "#ddd0ff" : "#c1bacb", borderRadius: "999px", padding: "8px 12px", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>{item}</button>)}
+            {filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} style={{ flexShrink: 0, border: `1px solid ${filter === item ? "rgba(205,180,255,0.55)" : "rgba(205,180,255,0.16)"}`, background: filter === item ? "linear-gradient(135deg,rgba(124,58,237,0.42),rgba(255,255,255,0.09))" : "rgba(255,255,255,0.045)", color: filter === item ? "#ddd0ff" : "#c1bacb", borderRadius: "999px", padding: "8px 12px", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>{item}</button>)}
           </div>
         </div>
 
@@ -111,8 +111,10 @@ export default function NewsPage() {
                   minHeight: "108px",
                   overflow: "hidden",
                   borderRadius: "16px",
-                  background: "#08080a",
-                  border: "1px solid #292331",
+                  background: "linear-gradient(135deg,rgba(104,72,160,0.22),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.14))",
+                  border: "1px solid rgba(205,180,255,0.18)",
+                  backdropFilter: "blur(16px)",
+                  WebkitBackdropFilter: "blur(16px)",
                   color: "white",
                   textDecoration: "none",
                   WebkitTapHighlightColor: "transparent",

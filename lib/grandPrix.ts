@@ -22,17 +22,39 @@ export type GrandPrix = {
 export const SELECTED_GP_KEY = "selectedGrandPrix";
 
 export async function fetchGrandPrix(): Promise<GrandPrix[]> {
-  const response = await fetch(
-    "https://api.jolpi.ca/ergast/f1/current.json",
-    { cache: "no-store" }
-  );
+  const headers = {
+    Accept: "application/json",
+    "User-Agent": "PurpleSector/1.0 (F1 information website)",
+  };
 
-  if (!response.ok) {
-    throw new Error("Failed to load Grand Prix list");
+  try {
+    const response = await fetch("https://api.jolpi.ca/ergast/f1/current.json", {
+      cache: "no-store",
+      headers,
+    });
+    const contentType = response.headers.get("content-type") ?? "";
+    if (response.ok && contentType.includes("application/json")) {
+      const data = await response.json();
+      const races = data?.MRData?.RaceTable?.Races;
+      if (Array.isArray(races) && races.length > 0) return races;
+    }
+    console.error("Grand Prix list upstream response invalid:", response.status, contentType);
+  } catch (error) {
+    console.error("Grand Prix list upstream request failed:", error);
   }
 
-  const data = await response.json();
-  return data?.MRData?.RaceTable?.Races ?? [];
+  // Retry through the cached same-origin schedule endpoint if the direct request is blocked.
+  try {
+    const fallback = await fetch("/api/schedule", { cache: "no-store" });
+    if (fallback.ok) {
+      const races = await fallback.json();
+      if (Array.isArray(races)) return races;
+    }
+  } catch (error) {
+    console.error("Grand Prix schedule fallback failed:", error);
+  }
+
+  return [];
 }
 
 function scheduleTime(

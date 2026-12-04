@@ -36,18 +36,21 @@ type GrandPrixWithCircuit = GrandPrix & {
 
 const pageStyle = {
   minHeight: "100vh",
-  background: "linear-gradient(180deg, #050505 0%, #08070d 28%, #120c1d 58%, #1b1230 100%)",
+  background: "linear-gradient(155deg,#090710 0%,#160d25 35%,#24143b 72%,#0a0810 100%)",
   color: "white",
-  padding: "20px",
+  padding: "20px 14px 90px",
   paddingBottom: "90px",
   fontFamily: "Arial, sans-serif",
 };
 
 const cardStyle = {
-  background: "#111111",
-  border: "1px solid #3a171b",
-  borderRadius: "20px",
-  padding: "20px",
+  background: "linear-gradient(135deg,rgba(104,72,160,0.24),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.16))",
+  border: "1px solid rgba(205,180,255,0.18)",
+  borderRadius: "22px",
+  padding: "18px 16px",
+  backdropFilter: "blur(18px)",
+  WebkitBackdropFilter: "blur(18px)",
+  boxShadow: "0 14px 30px #0007",
   overflowX: "auto" as const,
 };
 
@@ -206,7 +209,7 @@ export default function ResultsPage() {
             padding: 0,
             border: 0,
             background: "transparent",
-            color: "#ef233c",
+            color: "#c4a7ff",
             fontSize: "18px",
             fontWeight: "bold",
             cursor: "pointer",
@@ -219,7 +222,7 @@ export default function ResultsPage() {
           <span
             style={{
               fontSize: "12px",
-              color: "#b66b72",
+              color: "#bdaed0",
               transform: open ? "rotate(180deg)" : "none",
               transition: "transform 0.15s ease",
             }}
@@ -236,8 +239,8 @@ export default function ResultsPage() {
               left: 0,
               right: 0,
               zIndex: 20,
-              background: "#111111",
-              border: "1px solid #3a171b",
+              background: "rgba(20,14,30,0.96)",
+              border: "1px solid rgba(205,180,255,0.22)",
               borderRadius: "14px",
               padding: "8px",
               maxHeight: "320px",
@@ -266,7 +269,7 @@ export default function ResultsPage() {
                       marginBottom: "4px",
                       border: 0,
                       borderRadius: "10px",
-                      background: active ? "#c4162a" : "transparent",
+                      background: active ? "linear-gradient(135deg,rgba(124,58,237,0.48),rgba(255,255,255,0.08))" : "transparent",
                       color: "white",
                       cursor: "pointer",
                       fontSize: "14px",
@@ -365,8 +368,8 @@ export default function ResultsPage() {
                     key={header}
                     style={{
                       padding: "12px 8px",
-                      color: "#ef233c",
-                      borderBottom: "2px solid #3a171b",
+                      color: "#c4a7ff",
+                      borderBottom: "2px solid rgba(205,180,255,0.22)",
                       whiteSpace: "nowrap",
                       textAlign:
                         header === "DRIVER" || header === "TEAM"
@@ -391,7 +394,7 @@ export default function ResultsPage() {
                         padding: "11px 7px",
                         textAlign: "center",
                         fontWeight: "bold",
-                        borderBottom: "1px solid #3a171b",
+                        borderBottom: "1px solid rgba(205,180,255,0.12)",
                       }}
                     >
                       {positionLabel(driver.position)}

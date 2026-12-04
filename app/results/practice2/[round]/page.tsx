@@ -47,7 +47,7 @@ type Row = Result & {
 
 const pageStyle = {
   minHeight: "100vh",
-  background: "linear-gradient(180deg, #050505 0%, #08070d 28%, #120c1d 58%, #1b1230 100%)",
+  background: "linear-gradient(155deg,#090710 0%,#160d25 35%,#24143b 72%,#0a0810 100%)",
   color: "white",
   padding: "20px",
   paddingBottom: "90px",
@@ -55,11 +55,14 @@ const pageStyle = {
 };
 
 const cardStyle = {
-  background: "#101010",
-  border: "1px solid #3a1217",
+  background: "linear-gradient(135deg,rgba(104,72,160,0.24),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.16))",
+  border: "1px solid rgba(205,180,255,0.18)",
   borderRadius: "20px",
-  padding: "20px",
+  padding: "18px 16px",
   overflowX: "auto" as const,
+  backdropFilter: "blur(18px)",
+  WebkitBackdropFilter: "blur(18px)",
+  boxShadow: "0 14px 30px #0007",
 };
 
 const qualifyingHeaders = ["POS", "NO", "DRIVER", "TEAM", "Q1", "Q2", "Q3"];
@@ -266,7 +269,7 @@ export default function PracticePage() {
             padding: 0,
             border: 0,
             background: "transparent",
-            color: "#ef233c",
+            color: "#c4a7ff",
             fontSize: "18px",
             fontWeight: "bold",
             cursor: "pointer",
@@ -291,8 +294,8 @@ export default function PracticePage() {
               left: 0,
               right: 0,
               zIndex: 20,
-              background: "#101010",
-              border: "1px solid #3a1217",
+              background: "linear-gradient(135deg,rgba(104,72,160,0.24),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.16))",
+              border: "1px solid rgba(205,180,255,0.18)",
               borderRadius: "14px",
               padding: "8px",
               maxHeight: "320px",
@@ -378,9 +381,9 @@ export default function PracticePage() {
                           ? "left"
                           : "center",
                       padding: "11px 7px",
-                      color: "#ef233c",
+                      color: "#c4a7ff",
                       fontSize: "12px",
-                      borderBottom: "2px solid #3a1217",
+                      borderBottom: "2px solid rgba(205,180,255,0.24)",
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -412,7 +415,7 @@ export default function PracticePage() {
                     #{row.driver_number}
                   </td>
                   <td style={cellStyle}>{row.full_name}</td>
-                  <td style={{ ...cellStyle, color: "#ef233c" }}>
+                  <td style={{ ...cellStyle, color: "#c4a7ff" }}>
                     {row.team_name}
                   </td>
 
@@ -462,6 +465,6 @@ export default function PracticePage() {
 
 const cellStyle = {
   padding: "11px 7px",
-  borderBottom: "1px solid #35191e",
+  borderBottom: "1px solid rgba(205,180,255,0.12)",
   whiteSpace: "nowrap" as const,
 };

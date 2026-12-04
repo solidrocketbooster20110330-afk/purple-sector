@@ -48,19 +48,22 @@ const SESSION_NAME = "Practice 1";
 
 const pageStyle = {
   minHeight: "100vh",
-  background: "linear-gradient(180deg, #050505 0%, #08070d 28%, #120c1d 58%, #1b1230 100%)",
+  background: "linear-gradient(155deg,#090710 0%,#160d25 35%,#24143b 72%,#0a0810 100%)",
   color: "white",
-  padding: "24px",
+  padding: "20px 14px 90px",
   paddingBottom: "100px",
   fontFamily: "Arial, sans-serif",
 };
 
 const cardStyle = {
-  background: "#101010",
-  border: "1px solid #3a1217",
+  background: "linear-gradient(135deg,rgba(104,72,160,0.24),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.16))",
+  border: "1px solid rgba(205,180,255,0.18)",
   borderRadius: "20px",
-  padding: "20px",
+  padding: "18px 16px",
   overflowX: "auto" as const,
+  backdropFilter: "blur(18px)",
+  WebkitBackdropFilter: "blur(18px)",
+  boxShadow: "0 14px 30px #0007",
 };
 
 const headers = ["POS", "NO", "DRIVER", "TEAM", "TIME", "GAP", "LAPS"];
@@ -216,7 +219,7 @@ export default function PracticePage() {
             padding: 0,
             border: 0,
             background: "transparent",
-            color: "#ef233c",
+            color: "#c4a7ff",
             fontSize: "18px",
             fontWeight: "bold",
             cursor: "pointer",
@@ -234,8 +237,8 @@ export default function PracticePage() {
               left: 0,
               right: 0,
               zIndex: 20,
-              background: "#101010",
-              border: "1px solid #3a1217",
+              background: "linear-gradient(135deg,rgba(104,72,160,0.24),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.16))",
+              border: "1px solid rgba(205,180,255,0.18)",
               borderRadius: "14px",
               padding: "8px",
               maxHeight: "320px",
@@ -260,7 +263,7 @@ export default function PracticePage() {
                   marginBottom: "4px",
                   border: 0,
                   borderRadius: "10px",
-                  background: selectedRace?.round === race.round ? "#c4162a" : "transparent",
+                  background: selectedRace?.round === race.round ? "linear-gradient(135deg,rgba(124,58,237,0.48),rgba(255,255,255,0.08))" : "transparent",
                   color: "white",
                   cursor: "pointer",
                   fontSize: "14px",
@@ -288,9 +291,9 @@ export default function PracticePage() {
                     style={{
                       textAlign: header === "DRIVER" || header === "TEAM" ? "left" : "center",
                       padding: "11px 7px",
-                      color: "#ef233c",
+                      color: "#c4a7ff",
                       fontSize: "12px",
-                      borderBottom: "1px solid #3a1217",
+                      borderBottom: "1px solid rgba(205,180,255,0.18)",
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -305,7 +308,7 @@ export default function PracticePage() {
                   <td style={{ ...cellStyle, textAlign: "center", fontWeight: "bold" }}>P{row.position}</td>
                   <td style={{ ...cellStyle, textAlign: "center", fontWeight: "bold" }}>#{row.driver_number}</td>
                   <td style={cellStyle}>{row.full_name}</td>
-                  <td style={{ ...cellStyle, color: "#ef233c" }}>{row.team_name}</td>
+                  <td style={{ ...cellStyle, color: "#c4a7ff" }}>{row.team_name}</td>
                   <td style={{ ...cellStyle, textAlign: "center" }}>{statusText(row)}</td>
                   <td style={{ ...cellStyle, textAlign: "center" }}>
                     {row.dnf || row.dns || row.dsq ? "-" : formatGap(row.gap_to_leader)}
@@ -324,6 +327,6 @@ export default function PracticePage() {
 
 const cellStyle = {
   padding: "11px 7px",
-  borderBottom: "1px solid #35191e",
+  borderBottom: "1px solid rgba(205,180,255,0.12)",
   whiteSpace: "nowrap" as const,
 };

@@ -58,9 +58,11 @@ export default function DriversPage() {
               .slice(0, drivers.indexOf(driver))
               .filter((item) => (item.Constructors?.[0]?.name ?? "Unknown Team") === name).length;
             const localPortraits = getTeamPortraits(name);
-            const portrait = localPortraits.length
-              ? localPortraits[teamDriversBefore % localPortraits.length]
-              : null;
+            const reversePortraitOrder = ["Mercedes", "McLaren", "Ferrari"].includes(name);
+            const portraitIndex = reversePortraitOrder && localPortraits.length === 2
+              ? 1 - (teamDriversBefore % 2)
+              : teamDriversBefore % Math.max(localPortraits.length, 1);
+            const portrait = localPortraits.length ? localPortraits[portraitIndex] : null;
             return <Link key={driver.Driver.driverId} href={`/championship/${driver.Driver.driverId}`} style={{ minWidth: 0, overflow: "hidden", background: "linear-gradient(160deg,#111 20%,#080808 65%,#101010)", border: "1px solid #25212b", borderBottom: `3px solid ${color}`, borderRadius: "12px", color: "white", textDecoration: "none" }}>
               <div style={{ position: "relative", height: "190px", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "8px", boxSizing: "border-box", background: `radial-gradient(ellipse at 50% 85%, ${color}35, transparent 65%)` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: "5px", alignItems: "start", zIndex: 1 }}><strong style={{ fontSize: "26px", lineHeight: 1 }}>{driver.position}</strong><span style={{ fontSize: "11px", fontWeight: 700, color: "#ded8e6", textAlign: "right" }}>{driver.points} pts</span></div>

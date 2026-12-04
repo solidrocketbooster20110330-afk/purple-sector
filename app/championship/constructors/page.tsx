@@ -60,24 +60,26 @@ const teamColors: Record<string, string> = {
 
 const pageStyle = {
   minHeight: "100vh",
-  background: "linear-gradient(180deg, #050505 0%, #08070d 28%, #120c1d 58%, #1b1230 100%)",
+  background: "linear-gradient(155deg,#090710 0%,#160d25 35%,#24143b 72%,#0a0810 100%)",
   color: "white",
-  padding: "24px",
-  paddingBottom: "100px",
+  padding: "20px 14px 90px",
   fontFamily: "Arial, sans-serif",
 };
 
 const cardStyle = {
-  background: "#101010",
-  border: "1px solid #3a1217",
-  borderRadius: "20px",
-  padding: "20px",
+  background: "linear-gradient(135deg,rgba(104,72,160,0.24),rgba(255,255,255,0.055) 55%,rgba(85,55,130,0.16))",
+  border: "1px solid rgba(205,180,255,0.18)",
+  borderRadius: "22px",
+  padding: "18px 16px",
+  backdropFilter: "blur(18px)",
+  WebkitBackdropFilter: "blur(18px)",
+  boxShadow: "0 14px 30px #0007",
 };
 
 const tabsStyle = {
   display: "flex",
   gap: "12px",
-  margin: "24px 0 20px",
+  margin: "22px 0 18px",
 };
 
 const tabStyle = {
@@ -87,8 +89,9 @@ const tabStyle = {
   textAlign: "center" as const,
   textDecoration: "none",
   fontWeight: "bold",
-  border: "1px solid #3a1217",
+  border: "1px solid rgba(205,180,255,0.18)",
   color: "white",
+  background: "rgba(255,255,255,0.055)",
 };
 
 function positionLabel(position: string) {
@@ -286,12 +289,12 @@ export default function ChampionshipConstructorsPage() {
       <h1 style={{ marginTop: 0 }}>🏆 Championship</h1>
 
       <div style={tabsStyle}>
-        <Link href="/championship" style={{ ...tabStyle, background: "#101010" }}>
+        <Link href="/championship" style={{ ...tabStyle, background: "rgba(255,255,255,0.045)" }}>
           👤 Drivers
         </Link>
         <Link
           href="/championship/constructors"
-          style={{ ...tabStyle, background: "#211010", borderColor: red }}
+          style={{ ...tabStyle, background: "linear-gradient(135deg,rgba(124,58,237,0.38),rgba(255,255,255,0.08))", borderColor: "rgba(205,180,255,0.5)" }}
         >
           🏭 Constructors
         </Link>
@@ -516,7 +519,8 @@ export default function ChampionshipConstructorsPage() {
                 marginBottom: "9px",
                 border: `1px solid ${teamColors[constructor.Constructor.name] ?? grid}`,
                 borderRadius: "13px",
-                background: "linear-gradient(135deg, #141117, #0b0a0d)",
+                background: "linear-gradient(135deg,rgba(255,255,255,0.075),rgba(255,255,255,0.025))",
+                backdropFilter: "blur(12px)",
                 color: "white",
                 textDecoration: "none",
               }}

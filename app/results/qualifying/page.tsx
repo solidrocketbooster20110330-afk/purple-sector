@@ -27,7 +27,7 @@ const pageStyle = {
   minHeight: "100vh",
   background: "linear-gradient(155deg,#090710 0%,#160d25 35%,#24143b 72%,#0a0810 100%)",
   color: "white",
-  padding: "20px",
+  padding: "20px 14px 90px",
   paddingBottom: "90px",
   fontFamily: "Arial, sans-serif",
 };
@@ -113,12 +113,12 @@ export default function QualifyingPage() {
     <main style={pageStyle}>
       <h1 style={{marginBottom:"6px"}}>⚡ Qualifying Results</h1>
       <div style={{position:"relative",marginBottom:"20px"}}>
-        <button type="button" onClick={() => setOpen(v => !v)} style={{display:"inline-flex",alignItems:"center",gap:"8px",padding:0,border:0,background:"transparent",color:"#ef233c",fontSize:"18px",fontWeight:"bold",cursor:"pointer"}}>
+        <button type="button" onClick={() => setOpen(v => !v)} style={{display:"inline-flex",alignItems:"center",gap:"8px",padding:0,border:0,background:"transparent",color:"#c4a7ff",fontSize:"18px",fontWeight:"bold",cursor:"pointer"}}>
           <span>{selectedRace?.raceName ?? (loading ? "Loading..." : "Grand Prix")}</span>
           <span style={{fontSize:"12px"}}>{open ? "▲" : "▼"}</span>
         </button>
         {open && (
-          <div style={{position:"absolute",top:"32px",left:0,right:0,zIndex:20,background:"#101010",border:"1px solid #3a1217",borderRadius:"14px",padding:"8px",maxHeight:"320px",overflowY:"auto",boxShadow:"0 12px 30px rgba(0,0,0,.35)"}}>
+          <div style={{position:"absolute",top:"32px",left:0,right:0,zIndex:20,background:"rgba(20,14,30,0.96)",border:"1px solid #3a1217",borderRadius:"14px",padding:"8px",maxHeight:"320px",overflowY:"auto",boxShadow:"0 12px 30px rgba(0,0,0,.35)"}}>
             {races.slice().reverse().map(race => (
               <button key={`${race.season}-${race.round}`} type="button" onClick={() => {
                   storeGrandPrix(race.round);
@@ -142,12 +142,12 @@ export default function QualifyingPage() {
               <col style={{width:"60px"}}/><col style={{width:"60px"}}/><col style={{width:"190px"}}/><col style={{width:"150px"}}/><col style={{width:"110px"}}/><col style={{width:"110px"}}/><col style={{width:"110px"}}/>
             </colgroup>
             <thead><tr>{headers.map(h => (
-              <th key={h} style={{padding:"11px 7px",color:"#ef233c",borderBottom:"2px solid #3a1217",fontSize:"12px",whiteSpace:"nowrap",textAlign:h==="DRIVER"||h==="TEAM"?"left":"center"}}>{h}</th>
+              <th key={h} style={{padding:"11px 7px",color:"#c4a7ff",borderBottom:"2px solid rgba(205,180,255,0.22)",fontSize:"12px",whiteSpace:"nowrap",textAlign:h==="DRIVER"||h==="TEAM"?"left":"center"}}>{h}</th>
             ))}</tr></thead>
             <tbody>{results.map(d => (
               <tr key={d.position}>
-                <td style={{padding:"11px 7px",textAlign:"center",fontWeight:"bold",borderBottom:"1px solid #35191e"}}>{d.position==="1"?"🥇":d.position==="2"?"🥈":d.position==="3"?"🥉":`P${d.position}`}</td>
-                <td style={{padding:"11px 7px",textAlign:"center",fontWeight:"bold",borderBottom:"1px solid #35191e"}}>#{d.number}</td>
+                <td style={{padding:"11px 7px",textAlign:"center",fontWeight:"bold",borderBottom:"1px solid rgba(205,180,255,0.12)"}}>{d.position==="1"?"🥇":d.position==="2"?"🥈":d.position==="3"?"🥉":`P${d.position}`}</td>
+                <td style={{padding:"11px 7px",textAlign:"center",fontWeight:"bold",borderBottom:"1px solid rgba(205,180,255,0.12)"}}>#{d.number}</td>
                 <td style={{ padding: "11px 7px", textAlign: "left", borderBottom: "1px solid rgba(205,180,255,0.12)", whiteSpace: "nowrap" }}>
                   {d.Driver.driverId ? (
                     <Link href={`/championship/${d.Driver.driverId}`} style={{ color: "white", textDecoration: "none", fontWeight: 600 }}>{d.Driver.givenName} {d.Driver.familyName}</Link>
@@ -162,9 +162,9 @@ export default function QualifyingPage() {
                     <span>{d.Constructor.name}</span>
                   )}
                 </td>
-                <td style={{padding:"11px 7px",textAlign:"center",borderBottom:"1px solid #35191e"}}>{d.Q1 ?? "-"}</td>
-                <td style={{padding:"11px 7px",textAlign:"center",borderBottom:"1px solid #35191e"}}>{d.Q2 ?? "-"}</td>
-                <td style={{padding:"11px 7px",textAlign:"center",borderBottom:"1px solid #35191e"}}>{d.Q3 ?? "-"}</td>
+                <td style={{padding:"11px 7px",textAlign:"center",borderBottom:"1px solid rgba(205,180,255,0.12)"}}>{d.Q1 ?? "-"}</td>
+                <td style={{padding:"11px 7px",textAlign:"center",borderBottom:"1px solid rgba(205,180,255,0.12)"}}>{d.Q2 ?? "-"}</td>
+                <td style={{padding:"11px 7px",textAlign:"center",borderBottom:"1px solid rgba(205,180,255,0.12)"}}>{d.Q3 ?? "-"}</td>
               </tr>
             ))}</tbody>
           </table>

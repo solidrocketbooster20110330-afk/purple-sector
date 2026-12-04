@@ -21,14 +21,31 @@ const pageStyle = {
 };
 
 export default async function StandingsPage() {
-  const res = await fetch(
-    "https://api.jolpi.ca/ergast/f1/current/driverstandings.json",
-    { next: { revalidate: 3600 } }
-  );
-  const data = await res.json();
+  let drivers: DriverStanding[] = [];
 
-  const drivers: DriverStanding[] =
-    data?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings ?? [];
+  try {
+    const res = await fetch(
+      "https://api.jolpi.ca/ergast/f1/current/driverstandings.json",
+      {
+        next: { revalidate: 3600 },
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "PurpleSector/1.0 (F1 information website)",
+        },
+      }
+    );
+
+    const contentType = res.headers.get("content-type") ?? "";
+    if (res.ok && contentType.includes("application/json")) {
+      const data = await res.json();
+      drivers =
+        data?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings ?? [];
+    } else {
+      console.error("Standings API returned an invalid response:", res.status, contentType);
+    }
+  } catch (error) {
+    console.error("Failed to load driver standings:", error);
+  }
 
   return (
     <main style={pageStyle}>

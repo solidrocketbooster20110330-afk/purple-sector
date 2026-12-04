@@ -28,7 +28,15 @@ const API = "https://api.jolpi.ca/ergast/f1";
 const PAGE_SIZE = 100;
 
 async function jsonOrNull(response: Response): Promise<ApiResponse | null> {
-  if (!response.ok) return null;
+  if (!response.ok) {
+    console.error("Championship upstream request failed:", response.status, response.url);
+    return null;
+  }
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    console.error("Championship upstream returned non-JSON:", contentType, response.url);
+    return null;
+  }
   try {
     return (await response.json()) as ApiResponse;
   } catch {
@@ -37,7 +45,13 @@ async function jsonOrNull(response: Response): Promise<ApiResponse | null> {
 }
 
 async function fetchJson(url: string): Promise<ApiResponse | null> {
-  return jsonOrNull(await fetch(url, { next: { revalidate: 900 } }));
+  return jsonOrNull(await fetch(url, {
+    next: { revalidate: 900 },
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "PurpleSector/1.0 (F1 information website)",
+    },
+  }));
 }
 
 async function fetchAllRacePages(resource: "results" | "sprint", firstPage: ApiResponse) {

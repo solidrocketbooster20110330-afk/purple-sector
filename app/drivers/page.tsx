@@ -58,7 +58,7 @@ export default function DriversPage() {
               .slice(0, drivers.indexOf(driver))
               .filter((item) => (item.Constructors?.[0]?.name ?? "Unknown Team") === name).length;
             const localPortraits = getTeamPortraits(name);
-            const reversePortraitOrder = ["Mercedes", "McLaren", "Ferrari"].includes(name);
+            const reversePortraitOrder = ["Mercedes", "McLaren", "Ferrari", "Audi", "Williams", "Aston Martin", "Haas", "Cadillac"].includes(name);
             const portraitIndex = reversePortraitOrder && localPortraits.length === 2
               ? 1 - (teamDriversBefore % 2)
               : teamDriversBefore % Math.max(localPortraits.length, 1);

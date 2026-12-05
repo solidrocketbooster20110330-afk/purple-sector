@@ -20,11 +20,11 @@ const colors: Record<string, string> = {
 };
 const flag: Record<string, string> = { Italian: "🇮🇹", British: "🇬🇧", Dutch: "🇳🇱", Monegasque: "🇲🇨", Spanish: "🇪🇸", Australian: "🇦🇺", French: "🇫🇷", Canadian: "🇨🇦", Japanese: "🇯🇵", Thai: "🇹🇭", German: "🇩🇪", Mexican: "🇲🇽", Brazilian: "🇧🇷", Chinese: "🇨🇳", Finnish: "🇫🇮", Danish: "🇩🇰", American: "🇺🇸" };
 const driverPortraits: Record<string, string> = {
-  camara: "/images/drivers/camara.webp",
-  hirakawa: "/images/drivers/hirakawa.webp",
-  tsunoda: "/images/drivers/tsunoda.webp",
-  lawson: "/images/drivers/lawson.webp",
-  lindblad: "/images/drivers/lindblad.webp",
+  camara: "/images/drivers/haas-01.webp",
+  hirakawa: "/images/drivers/haas-02.webp",
+  tsunoda: "/images/drivers/racing-bulls-01.webp",
+  lawson: "/images/drivers/racing-bulls-02.webp",
+  lindblad: "/images/drivers/racing-bulls-03.webp",
 };
 
 export default function DriversPage() {

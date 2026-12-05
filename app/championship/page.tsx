@@ -24,6 +24,18 @@ type Race = {
   SprintResults?: { Driver?: { driverId?: string }; points?: string }[];
 };
 
+const driverPortraits: Record<string, string> = {
+  camara: "/images/drivers/camara.webp", rafaelcamara: "/images/drivers/camara.webp",
+  hirakawa: "/images/drivers/hirakawa.webp", ryohirakawa: "/images/drivers/hirakawa.webp",
+  tsunoda: "/images/drivers/tsunoda.webp", yukitsunoda: "/images/drivers/tsunoda.webp",
+  lawson: "/images/drivers/lawson.webp", liamlawson: "/images/drivers/lawson.webp",
+  lindblad: "/images/drivers/lindblad.webp", arvidlindblad: "/images/drivers/lindblad.webp",
+};
+function portraitForDriver(driverId: string, fallback: string | undefined) {
+  const normalized = driverId.toLowerCase().replace(/[^a-z]/g, "");
+  return driverPortraits[normalized] ?? fallback ?? null;
+}
+
 const red = "#ef233c";
 const purple = "#7c3aed";
 const muted = "#aaa1a4";
@@ -123,7 +135,6 @@ export default function ChampionshipDriversPage() {
     races: Race[];
   } | null>(null);
   const [rankView, setRankView] = useState(false);
-  const [driverPhotos, setDriverPhotos] = useState<Record<string, string>>({});
   const [animatedLinePoints, setAnimatedLinePoints] = useState<Record<string, string>>({});
   const animatedLinePointsRef = useRef<Record<string, string>>({});
 
@@ -182,23 +193,6 @@ export default function ChampionshipDriversPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/driver-photos", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() : [])
-      .then((photos) => {
-        if (cancelled || !Array.isArray(photos)) return;
-        const mapped: Record<string, string> = {};
-        for (const photo of photos) {
-          const key = `${photo.firstName ?? ""} ${photo.lastName ?? ""}`.toLowerCase().replace(/[^a-z]/g, "");
-          if (key && photo.headshotUrl) mapped[key] = photo.headshotUrl;
-        }
-        setDriverPhotos(mapped);
-      })
-      .catch(() => undefined);
-    return () => { cancelled = true; };
   }, []);
 
   const drivers = data?.drivers ?? [];
@@ -586,11 +580,8 @@ export default function ChampionshipDriversPage() {
               (candidate) => candidate.Driver.driverId === driver.Driver.driverId
             );
             const localPortrait = getTeamPortraits(teamName)[portraitIndex];
-            const photoKey = `${driver.Driver.givenName} ${driver.Driver.familyName}`
-              .toLowerCase()
-              .replace(/[^a-z]/g, "");
-            // Prefer the driver's own OpenF1 headshot; never infer identity from team ranking order.
-            const portrait = driverPhotos[photoKey] ?? localPortrait;
+            // Use the supplied local portrait for these five drivers, then fall back to team assets.
+            const portrait = portraitForDriver(driver.Driver.driverId, localPortrait);
 
             return (
               <Link

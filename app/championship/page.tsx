@@ -25,11 +25,11 @@ type Race = {
 };
 
 const driverPortraits: Record<string, string> = {
-  camara: "/images/drivers/camara.webp", rafaelcamara: "/images/drivers/camara.webp",
-  hirakawa: "/images/drivers/hirakawa.webp", ryohirakawa: "/images/drivers/hirakawa.webp",
-  tsunoda: "/images/drivers/tsunoda.webp", yukitsunoda: "/images/drivers/tsunoda.webp",
-  lawson: "/images/drivers/lawson.webp", liamlawson: "/images/drivers/lawson.webp",
-  lindblad: "/images/drivers/lindblad.webp", arvidlindblad: "/images/drivers/lindblad.webp",
+  camara: "/images/drivers/haas-01.webp", rafaelcamara: "/images/drivers/haas-01.webp",
+  hirakawa: "/images/drivers/haas-02.webp", ryohirakawa: "/images/drivers/haas-02.webp",
+  tsunoda: "/images/drivers/racing-bulls-01.webp", yukitsunoda: "/images/drivers/racing-bulls-01.webp",
+  lawson: "/images/drivers/racing-bulls-02.webp", liamlawson: "/images/drivers/racing-bulls-02.webp",
+  lindblad: "/images/drivers/racing-bulls-03.webp", arvidlindblad: "/images/drivers/racing-bulls-03.webp",
 };
 function portraitForDriver(driverId: string, fallback: string | undefined) {
   const normalized = driverId.toLowerCase().replace(/[^a-z]/g, "");

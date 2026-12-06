@@ -39,7 +39,8 @@ export async function GET() {
     const seen = new Set<string>();
     const anchorPattern = /<a\b[^>]*href=["']([^"']*\/system\/files\/decision-document\/[^"']+\.pdf(?:\?[^"']*)?)["'][^>]*>([\s\S]*?)<\/a>/gi;
 
-    let match: RegExpExecArray | null;\n    while ((match = anchorPattern.exec(html)) !== null) {
+    let match: RegExpExecArray | null;
+    while ((match = anchorPattern.exec(html)) !== null) {
       const url = new URL(decodeHtml(match[1]), "https://www.fia.com").toString();
       if (seen.has(url)) continue;
       seen.add(url);

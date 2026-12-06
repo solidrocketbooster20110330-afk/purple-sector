@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+type FiaDocument = { title: string; url: string };
+
 type NewsItem = {
   title: string;
   link: string;
@@ -38,6 +40,10 @@ export default function NewsPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
+  const [section, setSection] = useState<"news" | "fia">("news");
+  const [fiaDocuments, setFiaDocuments] = useState<FiaDocument[]>([]);
+  const [fiaLoading, setFiaLoading] = useState(false);
+  const [fiaError, setFiaError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -60,6 +66,27 @@ export default function NewsPage() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (section !== "fia" || fiaDocuments.length > 0 || fiaLoading) return;
+    let cancelled = false;
+    async function loadFiaDocuments() {
+      setFiaLoading(true);
+      setFiaError("");
+      try {
+        const response = await fetch("/api/fia-documents", { cache: "no-store" });
+        if (!response.ok) throw new Error("FIA documents request failed");
+        const data: unknown = await response.json();
+        if (!cancelled) setFiaDocuments(Array.isArray(data) ? (data as FiaDocument[]) : []);
+      } catch {
+        if (!cancelled) setFiaError("FIA 문서를 불러오지 못했습니다. 공식 FIA 문서 페이지에서 확인해 주세요.");
+      } finally {
+        if (!cancelled) setFiaLoading(false);
+      }
+    }
+    void loadFiaDocuments();
+    return () => { cancelled = true; };
+  }, [section, fiaDocuments.length, fiaLoading]);
 
   const filters = ["All", "McLaren", "Mercedes", "Red Bull", "Ferrari", "Williams", "Racing Bulls", "Aston Martin", "Alpine", "Haas", "Audi", "Cadillac", "Drivers"];
   const filteredNews = news.filter((item) => {
@@ -89,13 +116,24 @@ export default function NewsPage() {
           The latest stories from the F1 world
         </p>
 
+        <div style={{ display: "flex", gap: "8px", margin: "0 0 14px" }}>
+          {(["news", "fia"] as const).map((item) => (
+            <button key={item} type="button" onClick={() => setSection(item)} style={{ flex: 1, minHeight: "42px", borderRadius: "12px", border: `1px solid ${section === item ? "rgba(205,180,255,0.55)" : "rgba(205,180,255,0.16)"}`, background: section === item ? "linear-gradient(135deg,rgba(124,58,237,0.42),rgba(255,255,255,0.09))" : "rgba(255,255,255,0.045)", color: section === item ? "#eee5ff" : "#c1bacb", fontWeight: 800, cursor: "pointer" }}>
+              {item === "news" ? "F1 NEWS" : "FIA DOCUMENTS"}
+            </button>
+          ))}
+        </div>
+
+        {section === "news" && (
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: "10px", marginBottom: "14px" }}>
           <input aria-label="Search news" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search teams, drivers or headlines..." style={{ width: "100%", minHeight: "42px", boxSizing: "border-box", padding: "10px 13px", borderRadius: "12px", border: "1px solid #3a2b4d", background: "rgba(255,255,255,0.055)", color: "white", outline: "none", backdropFilter: "blur(12px)" }} />
           <div style={{ display: "flex", gap: "7px", overflowX: "auto", paddingBottom: "4px" }}>
             {filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} style={{ flexShrink: 0, border: `1px solid ${filter === item ? "rgba(205,180,255,0.55)" : "rgba(205,180,255,0.16)"}`, background: filter === item ? "linear-gradient(135deg,rgba(124,58,237,0.42),rgba(255,255,255,0.09))" : "rgba(255,255,255,0.045)", color: filter === item ? "#ddd0ff" : "#c1bacb", borderRadius: "999px", padding: "8px 12px", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>{item}</button>)}
           </div>
         </div>
+        )}
 
+        {section === "news" ? (
         <div style={{ display: "grid", gap: "12px" }}>
           {filteredNews.slice(0, 10).map((item, index) => {
             const imageUrl = getImageUrl(item);
@@ -171,6 +209,24 @@ export default function NewsPage() {
             <p style={{ padding: "18px 4px", color: "#b8afc4" }}>Loading news…</p>
           )}
         </div>
+        ) : (
+          <section style={{ display: "grid", gap: "10px" }}>
+            <div style={{ padding: "14px 15px", borderRadius: "14px", border: "1px solid rgba(205,180,255,0.2)", background: "rgba(255,255,255,0.045)" }}>
+              <h2 style={{ margin: "0 0 6px", fontSize: "17px" }}>Official FIA F1 Documents</h2>
+              <p style={{ margin: 0, color: "#b8afc4", fontSize: "12px", lineHeight: 1.5 }}>Stewards decisions, summons, infringements, session classifications and race director notes. Documents open from the official FIA website.</p>
+              <a href="https://www.fia.com/documents/championships/fia-formula-one-world-championship-" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "10px", color: "#c4a7ff", fontSize: "13px", fontWeight: 800, textDecoration: "none" }}>Open FIA document archive ↗</a>
+            </div>
+            {fiaLoading && <p style={{ color: "#b8afc4", padding: "12px 4px" }}>Loading FIA documents…</p>}
+            {fiaError && <p style={{ color: "#f0b6b6", padding: "12px 4px" }}>{fiaError}</p>}
+            {!fiaLoading && !fiaError && fiaDocuments.length === 0 && <p style={{ color: "#b8afc4", padding: "12px 4px" }}>No documents found. Use the official FIA archive above.</p>}
+            {fiaDocuments.map((doc, index) => (
+              <a key={doc.url || index} href={doc.url} target="_blank" rel="noopener noreferrer" style={{ display: "block", padding: "14px 15px", borderRadius: "14px", border: "1px solid rgba(205,180,255,0.18)", background: "linear-gradient(135deg,rgba(104,72,160,0.2),rgba(255,255,255,0.045))", color: "white", textDecoration: "none" }}>
+                <div style={{ fontSize: "14px", lineHeight: 1.45, fontWeight: 750 }}>{doc.title}</div>
+                <div style={{ marginTop: "7px", color: "#b9a2e8", fontSize: "11px", fontWeight: 700 }}>FIA OFFICIAL DOCUMENT · PDF ↗</div>
+              </a>
+            ))}
+          </section>
+        )}
       </div>
     </main>
   );

@@ -10,7 +10,7 @@ function decodeHtml(value: string) {
     .replace(/&gt;/g, ">")
     .replace(/&#8217;/g, "’")
     .replace(/&#8211;/g, "–")
-    .replace(/&#(d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#(\\d+);/g, (_, code) => String.fromCharCode(Number(code)))
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -39,7 +39,7 @@ export async function GET() {
     const seen = new Set<string>();
     const anchorPattern = /<a\b[^>]*href=["']([^"']*\/system\/files\/decision-document\/[^"']+\.pdf(?:\?[^"']*)?)["'][^>]*>([\s\S]*?)<\/a>/gi;
 
-    for (const match of html.matchAll(anchorPattern)) {
+    let match: RegExpExecArray | null;\n    while ((match = anchorPattern.exec(html)) !== null) {
       const url = new URL(decodeHtml(match[1]), "https://www.fia.com").toString();
       if (seen.has(url)) continue;
       seen.add(url);

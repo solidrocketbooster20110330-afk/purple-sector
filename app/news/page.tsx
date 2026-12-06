@@ -68,7 +68,7 @@ export default function NewsPage() {
   }, []);
 
   useEffect(() => {
-    if (section !== "fia" || fiaDocuments.length > 0 || fiaLoading) return;
+    if (section !== "fia" || fiaDocuments.length > 0) return;
     let cancelled = false;
     async function loadFiaDocuments() {
       setFiaLoading(true);
@@ -86,7 +86,7 @@ export default function NewsPage() {
     }
     void loadFiaDocuments();
     return () => { cancelled = true; };
-  }, [section, fiaDocuments.length, fiaLoading]);
+  }, [section, fiaDocuments.length]);
 
   const filters = ["All", "McLaren", "Mercedes", "Red Bull", "Ferrari", "Williams", "Racing Bulls", "Aston Martin", "Alpine", "Haas", "Audi", "Cadillac", "Drivers"];
   const filteredNews = news.filter((item) => {

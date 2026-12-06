@@ -146,7 +146,7 @@ export default function ChampionshipConstructorsPage() {
         const sortedConstructors = rawConstructors
           .map((constructor) => ({
             ...constructor,
-            points: String(totals.get(constructor.Constructor.constructorId) ?? 0),
+            points: String(totals.get(constructor.Constructor.constructorId) ?? Number(constructor.points ?? 0)),
           }))
           .sort((a, b) => Number(b.points) - Number(a.points))
           .map((constructor, index) => ({

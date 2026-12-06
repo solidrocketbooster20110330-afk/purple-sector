@@ -21,10 +21,10 @@ async function getConstructorStandings(): Promise<{
 }> {
   try {
     const res = await fetch(
-      "https://api.jolpi.ca/ergast/f1/current/constructorstandings.json",
+      "https://api.jolpi.ca/ergast/f1/2026/constructorstandings.json",
       {
         next: { revalidate: 900 },
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", "User-Agent": "PurpleSector/1.0 (F1 information website)" },
       }
     );
 

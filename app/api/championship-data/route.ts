@@ -86,14 +86,21 @@ export async function GET() {
       fetchJson(`${API}/${SEASON}/results.json?limit=${PAGE_SIZE}&offset=0`),
       fetchJson(`${API}/${SEASON}/sprint.json?limit=${PAGE_SIZE}&offset=0`),
     ]);
-    if (!standingsData || !scheduleData || !constructorData || !firstResultsPage || !firstSprintPage) {
-      return Response.json({ error: "Championship data is temporarily unavailable" }, { status: 502 });
+    if (!standingsData || !scheduleData || !constructorData) {
+      return Response.json({ error: "Championship standings are temporarily unavailable" }, { status: 502 });
     }
 
+    // Results and sprint tables are supplemental chart data. Their endpoints can
+    // fail independently; standings should still be returned.
     const [raceResultsByRound, sprintResultsByRound] = await Promise.all([
-      fetchAllRacePages("results", firstResultsPage),
-      fetchAllRacePages("sprint", firstSprintPage),
+      firstResultsPage
+        ? fetchAllRacePages("results", firstResultsPage)
+        : Promise.resolve(new Map<string, Race>()),
+      firstSprintPage
+        ? fetchAllRacePages("sprint", firstSprintPage)
+        : Promise.resolve(new Map<string, Race>()),
     ]);
+
     const scheduledRaces: Race[] = scheduleData?.MRData?.RaceTable?.Races ?? [];
     const roundData: (Race | null)[] = scheduledRaces.map((scheduledRace) => {
       const round = String(scheduledRace.round);

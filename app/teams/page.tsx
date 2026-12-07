@@ -23,18 +23,39 @@ export default function TeamsPage() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([
-      fetch("/api/constructors", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("Teams"); return r.json(); }),
-      fetch("/api/standings", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("Drivers"); return r.json(); }),
-    ]).then(([teamData, driverData]) => {
-      if (cancelled) return;
-      setTeams(Array.isArray(teamData) ? teamData : []);
-      setDrivers(Array.isArray(driverData) ? driverData : []);
-    }).catch(() => { if (!cancelled) setError(true); }).finally(() => { if (!cancelled) setLoading(false); });
+
+    async function loadTeams() {
+      try {
+        const response = await fetch("/api/constructors", { cache: "no-store" });
+        if (!response.ok) throw new Error("Constructor standings request failed");
+        const teamData: unknown = await response.json();
+        if (!Array.isArray(teamData)) throw new Error("Invalid constructor standings data");
+        if (cancelled) return;
+        setTeams(teamData as Team[]);
+
+        // Driver details are optional: a driver API outage must not hide team standings.
+        try {
+          const driverResponse = await fetch("/api/standings", { cache: "no-store" });
+          if (driverResponse.ok) {
+            const driverData: unknown = await driverResponse.json();
+            if (!cancelled && Array.isArray(driverData)) setDrivers(driverData as Driver[]);
+          }
+        } catch (driverError) {
+          console.error("Optional driver list unavailable on teams page:", driverError);
+        }
+      } catch (loadError) {
+        console.error("Could not load constructor standings:", loadError);
+        if (!cancelled) setError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    void loadTeams();
     return () => { cancelled = true; };
   }, []);
 
-  const rankedTeams = [...teams].sort((a, b) => {
+    const rankedTeams = [...teams].sort((a, b) => {
     const positionA = Number.parseInt(a.position, 10);
     const positionB = Number.parseInt(b.position, 10);
     if (Number.isFinite(positionA) && Number.isFinite(positionB)) return positionA - positionB;
